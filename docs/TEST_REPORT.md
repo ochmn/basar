@@ -7,7 +7,7 @@ Run on 29 December 2026, Node 24, macOS, 10 cores, 16 GB. Everything below was r
 | Types | `npm run typecheck` | No errors |
 | Unit and integration | `npm test` | 150 of 150 passed |
 | End to end, production build, Chromium | `npm run test:e2e` | 18 of 18 passed; level 5 repeated 12 more times, 12 passed |
-| End to end against the live site, Chromium | same tests, `https://basar-blue.vercel.app` | 18 of 18 passed on 29 December 2026, before the quieter voice and the khöömii page |
+| End to end against the live site, Chromium | same tests, `https://basar-blue.vercel.app` | 18 of 18 passed on 29 December 2026, commit 4ceee50 |
 | Simulated games, 120 seeds per level | `SEEDS=120 npm run simulate` | 600 of 600 won by the quick bot, 200 of 200 by the slow one; 15 of 15 checks passed |
 | Clean install and build in a new folder | `npm ci && npm run build` | Passed, 0 known vulnerabilities |
 | Secret scan, client build included | `npm run scan:secrets` | Nothing found |
