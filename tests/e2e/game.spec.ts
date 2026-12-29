@@ -11,11 +11,17 @@ test('1. main menu loads quickly, over a rendered scene, without console errors'
   expect(Number(await page.evaluate(() => document.body.dataset.loadMs))).toBeLessThan(5000);
   await page.waitForTimeout(1000);
   expect(errors).toEqual([]);
+  await expect(page).toHaveTitle('BASAR — The Loyal Guardian');
+  await expect(page.locator('.logo')).toContainText('BASARThe Loyal Guardian');
+  await page.click(id('lang-mn'));
+  await expect(page).toHaveTitle('БАСАР — Үнэнч хамгаалагч');
 });
 
 test('2. language switches live, keeps level, score and command field, and survives a reload', async ({ page }) => {
   await open(page, { save: {} });
   await page.click(id('lang-mn'));
+  // The morin khuur score is computed in a worker after the first click.
+  await expect.poll(() => page.evaluate(() => window.basar.music.current), { timeout: 15_000 }).toBe('steppe');
   await expect(page.locator(id('continue')).or(page.locator(id('play'))).first()).toHaveText('Тоглох');
   await page.click(id('play'));
   await type(page, 'Хонио хураа');

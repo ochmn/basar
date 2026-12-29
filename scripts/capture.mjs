@@ -36,7 +36,7 @@ const jobs = {
     await page.evaluate(() => {
       const el = document.createElement('div');
       el.id = 'cover';
-      el.innerHTML = '<h1>BASAR</h1><p>The Last Herd</p><small>Your voice. Your dog. Your herd.</small>';
+      el.innerHTML = '<h1>BASAR</h1><p>The Loyal Guardian</p><small>Your voice. Your dog. Your herd.</small>';
       document.body.append(el);
       const s = basar.stage.rig;
       const shot = { eye: s.camera.position.clone().set(-4.6, 1.75, 6.6), look: s.camera.position.clone().set(-11.2, 2.35, -2) };

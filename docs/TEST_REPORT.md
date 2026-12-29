@@ -1,13 +1,13 @@
-# Test report
+# BASAR — The Loyal Guardian: test report
 
 Run on 29 December 2026, Node 24, macOS, 10 cores, 16 GB. Everything below was run on that day. Nothing is copied from an older run.
 
 | Suite | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | No errors |
-| Unit and integration | `npm test` | 137 of 137 passed |
+| Unit and integration | `npm test` | 147 of 147 passed |
 | End to end, production build, Chromium | `npm run test:e2e` | 17 of 17 passed; level 5 repeated 12 more times, 12 passed |
-| End to end against the live site, Chromium | same tests, `https://basar-blue.vercel.app` | 17 of 17 passed |
+| End to end against the live site, Chromium | same tests, `https://basar-blue.vercel.app` | 17 of 17 passed, before the new name and score were added |
 | Simulated games, 120 seeds per level | `SEEDS=120 npm run simulate` | 600 of 600 won by the quick bot, 200 of 200 by the slow one; 15 of 15 checks passed |
 | Clean install and build in a new folder | `npm ci && npm run build` | Passed, 0 known vulnerabilities |
 | Secret scan, client build included | `npm run scan:secrets` | Nothing found |
@@ -76,4 +76,4 @@ The same services on the live site, same day: 14 loose sentences, 13 answered by
 - Speech recognition with a real voice, in either language.
 - Safari, Firefox, Edge and real phones or slower computers.
 - Play by people. Difficulty is judged only by the bot.
-- How the music and effects sound. Only their levels were measured.
+- How the music and effects sound. For the morin khuur score, tuning (within 8 cents on held notes), levels, clean loops and the switch between calm and storm were measured, but nobody has listened to it yet.

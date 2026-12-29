@@ -46,7 +46,7 @@ export class Game {
   private audio = new AudioEngine();
   private sfx = new Sfx(this.audio);
   private ambience = new Ambience(this.audio);
-  private music = new Music(this.audio);
+  readonly music = new Music(this.audio);
   private voice: VoiceInput;
   private input: InputManager;
   private tutorial: Tutorial;
@@ -128,7 +128,10 @@ export class Game {
       if (this.tutorial.active) this.tutorial.show();
       this.hintIn = 0;
     });
-    const unlock = (): void => this.audio.unlock();
+    const unlock = (): void => {
+      this.audio.unlock();
+      this.music.start();
+    };
     window.addEventListener('pointerdown', unlock);
     window.addEventListener('keydown', unlock);
     window.addEventListener('resize', () => this.stage.resize());
@@ -426,7 +429,7 @@ export class Game {
       }
     });
     events.on('levelWon', () => {
-      sfx.victory();
+      this.music.triumph();
       this.tutorial.end();
       if (world.level.tutorial) this.save.data.tutorialDone = true;
       stage.shepherd.play('celebrate', 3);

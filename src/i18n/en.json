@@ -1,5 +1,5 @@
 {
-  "title": { "name": "BASAR", "sub": "The Last Herd", "tagline": "Your voice. Your dog. Your herd." },
+  "title": { "name": "BASAR", "sub": "The Loyal Guardian", "tagline": "Your voice. Your dog. Your herd." },
   "menu": { "play": "Play", "continue": "Continue", "levels": "Levels", "how": "How to Play", "settings": "Settings", "credits": "Credits", "back": "Back", "language": "Language" },
   "level": {
     "label": "Level {n}",

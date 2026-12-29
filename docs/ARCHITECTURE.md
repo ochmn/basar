@@ -1,4 +1,4 @@
-# Architecture
+# BASAR — The Loyal Guardian: architecture
 
 | Folder | Role |
 |---|---|
@@ -7,7 +7,7 @@
 | `src/systems` | Flocking, collision, pen, score, spawning, weather, save |
 | `src/ai` | Dog agent, pathfinding, herd selection, offline parser, command routing, schema |
 | `src/rendering` | Three.js stage. Reads the world, never writes to it |
-| `src/audio` | Web Audio engine, effects, ambience, music, narrator, microphone |
+| `src/audio` | Web Audio engine, effects, ambience, narrator, microphone. `khuur.ts` computes the morin khuur score in a worker, `Music.ts` plays it |
 | `src/ui`, `src/i18n` | DOM interface and all text |
 | `src/game` | Flow, loop, input, tutorial, cinematics |
 | `server`, `api` | Provider adapters, guards, four endpoints |

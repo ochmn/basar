@@ -1,8 +1,8 @@
 {
-  "name": "basar-the-last-herd",
+  "name": "basar-the-loyal-guardian",
   "version": "1.0.0",
   "private": true,
-  "description": "BASAR — The Last Herd: a bilingual AI-powered herding game inspired by Mongolian nomadic life.",
+  "description": "BASAR — The Loyal Guardian: a bilingual AI-powered herding game inspired by Mongolian nomadic life.",
   "type": "module",
   "engines": {
     "node": ">=22"

@@ -212,15 +212,6 @@ export class Sfx {
     if (out) this.tone(out, 'sine', 0, 0.12, 0.55, [[0, urgent ? 196 : 165], [0.1, 98]], 0.004);
   }
 
-  victory(): void {
-    const out = this.out({ gain: 0.55 }, 0.6);
-    if (!out) return;
-    [392, 523, 587, 784, 1047].forEach((f, i) => {
-      this.tone(out, 'sawtooth', i * 0.13, 1.1, 0.1, [[0, f]], 0.03);
-      this.tone(out, 'triangle', i * 0.13, 1.4, 0.34, [[0, f]], 0.01);
-    });
-  }
-
   defeat(): void {
     const out = this.out({ gain: 0.5 }, 0.6);
     if (!out) return;

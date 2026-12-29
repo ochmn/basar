@@ -2,7 +2,9 @@
 
 Event page: https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon · Deadline 31 Jan 2027, 22:59 UTC
 
-**Title**: BASAR — The Last Herd
+**Title**: BASAR — The Loyal Guardian (Mongolian: БАСАР — Үнэнч хамгаалагч)
+
+**Team**: Nomad AI · **Project slug**: `basar-the-loyal-guardian` · **Repository name**: `basar`
 
 **Summary (280 characters at most)**
 BASAR is a bilingual AI-powered herding game inspired by Mongolian nomadic life. Use your voice to guide an intelligent Mongolian Bankhar, rescue lost lambs, protect your flock from wolves, and bring every sheep home before the storm.

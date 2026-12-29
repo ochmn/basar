@@ -12,7 +12,7 @@ import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
 import './styles.css';
 import { Game } from './game/Game';
-import { setLanguage } from './i18n';
+import { onLanguageChange, setLanguage, t } from './i18n';
 import { OnlineServices } from './services/OnlineServices';
 import { SaveSystem } from './systems/SaveSystem';
 
@@ -28,7 +28,14 @@ const boot = async (): Promise<void> => {
   const query = new URLSearchParams(location.search);
   const save = new SaveSystem(storage());
   if (!save.data.introSeen && matchMedia('(prefers-reduced-motion: reduce)').matches) save.data.settings.reducedMotion = true;
+  const name = (): void => {
+    document.title = `${t('title.name')} — ${t('title.sub')}`;
+    document.getElementById('game')!.setAttribute('aria-label', document.title);
+  };
+  onLanguageChange(name);
   setLanguage(save.data.lang);
+  document.querySelector('#loading strong')!.textContent = t('title.name');
+  document.querySelector('.loading-sub')!.textContent = t('title.sub');
 
   const services = new OnlineServices();
   void services.probe();

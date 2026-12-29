@@ -1,4 +1,4 @@
-# Game design
+# BASAR — The Loyal Guardian: game design
 
 **Pillar:** you never control Basar. You tell him what matters and trust him to do it.
 
@@ -35,4 +35,4 @@ Sheep +100, lamb +250, wolf chased off +150 once per attack, each second left +5
 
 ## Feeling
 
-Morning light, then wind, then snow. Music goes from flute and zither to a galloping horsehead fiddle as the storm comes. Snow never hides the middle of the screen. Basar never speaks: ears, head, tail and bark say it all.
+Morning light, then wind, then snow. The music is a morin khuur, the horsehead fiddle: a slow long song in calm weather, a galloping tatlaga as the storm comes, a horse's whinny on the strings when the herd is home. No plucked zither and no flute. Snow never hides the middle of the screen. Basar never speaks: ears, head, tail and bark say it all.

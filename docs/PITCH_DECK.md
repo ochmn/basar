@@ -1,4 +1,4 @@
-# Pitch deck
+# BASAR — The Loyal Guardian: pitch deck
 
 Slides are in [deck/deck.html](deck/deck.html). `node scripts/build-deck.mjs` turns them into [BASAR_pitch_deck.pdf](BASAR_pitch_deck.pdf).
 

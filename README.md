@@ -1,4 +1,6 @@
-# BASAR — The Last Herd
+# BASAR — The Loyal Guardian
+
+**БАСАР — Үнэнч хамгаалагч**
 
 **Your voice. Your dog. Your herd.**
 
