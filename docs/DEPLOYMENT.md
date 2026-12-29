@@ -1,6 +1,16 @@
 # Deployment (Vercel)
 
-Not deployed yet.
+Live since 29 December 2026 at https://basar-blue.vercel.app. Every setting except the two API keys is in place, so the live game uses the local parser and the recorded narration until the owner adds them:
+
+```
+vercel env add ANTHROPIC_API_KEY production
+vercel env add ELEVENLABS_API_KEY production
+vercel deploy --prod
+```
+
+The repository is not connected to Vercel, so a push does not deploy by itself.
+
+To set up a new deployment:
 
 1. Update the CLI: `npm i -g vercel@latest`, then `vercel login`.
 2. `vercel link` in the project folder. Vite and the functions in `api/` are detected.

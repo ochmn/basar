@@ -7,6 +7,7 @@ Run on 29 December 2026, Node 24, macOS, 10 cores, 16 GB. Everything below was r
 | Types | `npm run typecheck` | No errors |
 | Unit and integration | `npm test` | 137 of 137 passed |
 | End to end, production build, Chromium | `npm run test:e2e` | 17 of 17 passed; level 5 repeated 12 more times, 12 passed |
+| End to end against the live site, Chromium | same tests, `https://basar-blue.vercel.app` | 17 of 17 passed |
 | Simulated games, 120 seeds per level | `SEEDS=120 npm run simulate` | 600 of 600 won by the quick bot, 200 of 200 by the slow one; 15 of 15 checks passed |
 | Clean install and build in a new folder | `npm ci && npm run build` | Passed, 0 known vulnerabilities |
 | Secret scan, client build included | `npm run scan:secrets` | Nothing found |
@@ -72,6 +73,6 @@ Tried by hand on 29 December 2026 on the local server. Automated tests never cal
 - The narration by ear. It was only transcribed back.
 - Speech recognition with a real voice, in either language.
 - Safari, Firefox, Edge and real phones or slower computers.
-- The deployed site. The four functions were run as plain Node modules, not on Vercel.
+- Claude and ElevenLabs on the deployed site. Its keys are not set yet; there the functions correctly answer "offline".
 - Play by people. Difficulty is judged only by the bot.
 - How the music and effects sound. Only their levels were measured.

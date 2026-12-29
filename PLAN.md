@@ -17,9 +17,9 @@ Last updated 2026-12-29. Deadline of the Ultimate AI Game Hackathon: 31 January 
 - [x] Live AI provider: Claude, key in the local `.env`
 - [ ] Listen to all clips; `mn/lamb` may be mispronounced
 - [ ] Confirm the consent of the person whose cloned voice narrates in Mongolian
-- [ ] Add the keys to Vercel when deploying
-- [ ] Create the public GitHub repository
-- [ ] Deploy to Vercel and put the URL into README and HACKATHON_SUBMISSION
+- [x] Public repository: https://github.com/ochmn/basar
+- [x] Deployed: https://basar-blue.vercel.app
+- [ ] Add `ANTHROPIC_API_KEY` and `ELEVENLABS_API_KEY` on Vercel, then deploy again. Until then the live game runs offline
 - [ ] Record the demo video (script in docs/DEMO_SCRIPT.md) and upload it to YouTube
 - [ ] Have a native herder or speaker check the Mongolian lines and the parser's vocabulary
 - [ ] Test on real phones and in Safari and Firefox

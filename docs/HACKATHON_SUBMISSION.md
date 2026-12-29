@@ -14,8 +14,8 @@ BASAR is a bilingual AI-powered herding game inspired by Mongolian nomadic life.
 | Cover image, 16:9 | docs/images/cover.jpg |
 | Deck, PDF under 50 MB | docs/BASAR_pitch_deck.pdf |
 | Video, at most 5 min, YouTube | Script ready, not recorded |
-| Demo link | Not deployed |
-| Public repository | Not published |
+| Demo link | https://basar-blue.vercel.app |
+| Public repository | https://github.com/ochmn/basar |
 | ElevenLabs answer | Below. Narration and Scribe ran with a real key; try a real microphone once before submitting |
 
 **How do you use ElevenLabs?**
