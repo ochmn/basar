@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>BASAR — The Last Herd</title>
+    <meta name="description" content="BASAR is a bilingual AI-powered herding game inspired by Mongolian nomadic life. Use your voice to guide an intelligent Mongolian Bankhar, rescue lost lambs, protect your flock from wolves, and bring every sheep home before the storm." />
+    <meta name="theme-color" content="#2b3a45" />
+    <meta property="og:title" content="BASAR — The Last Herd" />
+    <meta property="og:description" content="Your voice. Your dog. Your herd." />
+    <meta property="og:image" content="/cover.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-phase="menu">
+    <canvas id="game" aria-label="BASAR — The Last Herd"></canvas>
+    <div id="ui"></div>
+    <div id="loading" role="status">
+      <strong>BASAR</strong>
+      <span class="loading-bar"></span>
+      <p class="loading-failed">This game needs WebGL 2. Please try a current version of Chrome, Edge, Firefox or Safari.<br />Энэ тоглоомд WebGL 2 хэрэгтэй. Хөтчөө шинэчлээд дахин үзнэ үү.</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

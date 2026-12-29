@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>BASAR — The Last Herd</title>
+<style>
+@font-face { font-family: A; font-weight: 500; src: url(../../node_modules/@fontsource/alegreya/files/alegreya-latin-500-normal.woff2); }
+@font-face { font-family: A; font-weight: 800; src: url(../../node_modules/@fontsource/alegreya/files/alegreya-latin-800-normal.woff2); }
+@font-face { font-family: A; font-weight: 800; src: url(../../node_modules/@fontsource/alegreya/files/alegreya-cyrillic-800-normal.woff2); unicode-range: U+0400-045F; }
+@font-face { font-family: A; font-weight: 500; src: url(../../node_modules/@fontsource/alegreya/files/alegreya-cyrillic-500-normal.woff2); unicode-range: U+0400-045F; }
+@font-face { font-family: S; font-weight: 500; src: url(../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2); }
+@font-face { font-family: S; font-weight: 700; src: url(../../node_modules/@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2); }
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 500 34px/1.35 S; color: #22303b; }
+section { position: relative; width: 1600px; height: 900px; padding: 84px 100px; overflow: hidden; page-break-after: always; background: #f7ecd6; }
+section:last-child { page-break-after: auto; }
+h1 { font: 800 230px/.9 A; } h2 { font: 800 74px/1.05 A; max-width: 1300px; margin-bottom: 40px; }
+.dark { background: #22303b; color: #fff3d9; }
+.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.half { position: absolute; right: 0; top: 0; width: 760px; height: 900px; object-fit: cover; }
+.left { width: 640px; } .left h2 { font-size: 68px; }
+p + p { margin-top: 24px; } b { color: #b65a12; } .dark b { color: #f0a04b; }
+.quote { font: 500 46px/1.35 A; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; } td { padding: 17px 20px 17px 0; border-top: 2px solid #22303b33; vertical-align: top; } td:first-child { font: 800 42px/1.1 A; color: #b65a12; width: 430px; }
+ol { padding: 0; list-style: none; display: grid; gap: 22px; } ol li { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: baseline; } ol b { font: 800 40px/1.1 A; }
+.nums { display: flex; gap: 74px; margin: 8px 0 44px; } .nums p { margin: 0; } .nums strong { display: block; font: 800 120px/1 A; color: #b65a12; font-variant-numeric: lining-nums; }
+</style>
+</head>
+<body>
+<section class="dark"><img class="full" src="../images/cover.jpg" alt="" /></section>
+<section><img class="half" src="../images/herding.jpg" style="object-position: 42% 50%" alt="" /><div class="left"><h2>You don't control the dog. You talk to him.</h2><p>A herder on the Mongolian steppe has minutes before a storm. The only help is Basar, a bankhar.</p><p class="quote">“Bring the ones by the rocks home.”</p><p class="quote">«Хонио хураагаад хашаанд оруул»</p><p class="quote">“chono xuu!”</p></div></section>
+<section><h2>Five levels, one storm</h2><table>
+<tr><td>First Herd</td><td>Call him, gather, bring them home. The tutorial is the first thirty seconds of play.</td></tr>
+<tr><td>Lost Lamb</td><td>While Basar searches, nobody herds.</td></tr>
+<tr><td>Wolf Attack</td><td>Protect the flock or keep gathering?</td></tr>
+<tr><td>Frozen River</td><td>Most of the flock is on the far bank and there is one bridge.</td></tr>
+<tr><td>The Last Storm</td><td>30 sheep, two wolf attacks, a lamb and a blizzard, in four minutes.</td></tr></table></section>
+<section class="dark"><h2>One sentence, start to finish</h2><ol>
+<li><b>Say or type it</b><span>English, Mongolian Cyrillic or Mongolian in Latin letters, with loose spelling.</span></li>
+<li><b>Understand</b><span>Clear orders are read on the device at once. Loose ones go to Claude or Gemini with a short description of the field.</span></li>
+<li><b>Check</b><span>The answer must fit a strict schema: at most three goals from a fixed list.</span></li>
+<li><b>Act</b><span>Basar plans his own way: circles behind, collects strays, crosses the bridge.</span></li>
+<li><b>Tell the truth</b><span>A badge shows who understood you: AI or Offline.</span></li></ol></section>
+<section><img class="half" src="../images/wolf.jpg" style="object-position: 62% 50%" alt="" /><div class="left"><h2>The model names goals. The game decides.</h2><p>A model can never move a sheep, add score or win a level.</p><p>If it is slow, wrong or switched off, the built-in parser takes over and play goes on.</p><p>Keys stay on the server, behind rate limits and a daily cap.</p></div></section>
+<section class="dark"><h2>A voice in two languages</h2><p><b>You speak.</b> ElevenLabs Scribe v3 turns English or Mongolian speech into a command.</p><p><b>The storyteller answers.</b> Eleven v4 narrates the journey and reacts: sheep still missing, a wolf at the flock, the lamb found.</p><p><b>Basar never speaks.</b> Ears, tail and bark say enough.</p><p>Fixed lines are rendered once and cached. Music ducks under speech. Every line has subtitles.</p></section>
+<section><h2>Every level can be won, and we checked</h2><div class="nums"><p><strong>600</strong>full games by a bot, all won</p><p><strong>0</strong>sheep through a fence</p><p><strong>60</strong>frames per second at 1080p*</p></div><p>The simulation runs without a screen: fixed step, seeded, deterministic. Tests play whole games in seconds, and a browser test finishes all five levels by typing.</p><p style="position:absolute;bottom:60px;font-size:24px">*Headless Chromium on a 10-core Mac. Phones and other browsers not yet measured.</p></section>
+<section><img class="half" src="../images/storm.jpg" alt="" /><div class="left"><h2>Built with AI, from the ground up</h2><p>Claude Code wrote the engine, the sculpted models, the fur, the morin khuur and the blizzard, all as code.</p><p>No stock models, textures or samples. Tools, dates and open reviews are listed in the repository.</p></div></section>
+<section class="dark"><h2>Where it can go</h2><p>More places: Gobi, Altai, Khuvsgul. More animals: goats, horses, camels.</p><p>More languages. The game already treats language as the controller.</p><p class="quote" style="margin-top:90px;font-size:64px">Not every hero wears a cape.<br />Some have four paws.</p><p style="position:absolute;bottom:70px">Nomad AI · BASAR — The Last Herd</p></section>
+</body>
+</html>

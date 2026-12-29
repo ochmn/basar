@@ -1,0 +1,133 @@
+{
+  "title": { "name": "BASAR", "sub": "The Last Herd", "tagline": "Your voice. Your dog. Your herd." },
+  "menu": { "play": "Play", "continue": "Continue", "levels": "Levels", "how": "How to Play", "settings": "Settings", "credits": "Credits", "back": "Back", "language": "Language" },
+  "level": {
+    "label": "Level {n}",
+    "locked": "Locked",
+    "best": "Best {score}",
+    "1": { "name": "First Herd", "goal": "Bring all 10 sheep into the pen.", "brief": "A clear morning. Learn to work with Basar." },
+    "2": { "name": "Lost Lamb", "goal": "Find the lost lamb and bring everyone home.", "brief": "One lamb wandered off and is hiding near the trees or the rocks." },
+    "3": { "name": "Wolf Attack", "goal": "Keep the wolf away and save the flock.", "brief": "A wolf is about. Decide when to protect and when to gather." },
+    "4": { "name": "Frozen River", "goal": "Bring the sheep from both banks over the bridge.", "brief": "The ice is too thin to walk on. The bridge is the only way." },
+    "5": { "name": "The Last Storm", "goal": "Save all 30 before the blizzard closes in.", "brief": "Wolves, a lost lamb, a scattered flock. Everything you learned." }
+  },
+  "hud": { "sheep": "Sheep home", "timeLeft": "Time Left", "storm": "Storm Approaching", "score": "Score", "pause": "Pause", "sound": "Sound", "soundOff": "Sound off", "lamb": "Lamb missing", "wolf": "Wolf!" },
+  "weather": { "CLEAR": "Clear", "CLOUDY": "Cloudy", "WINDY": "Windy", "LIGHT_SNOW": "Light snow", "SNOWSTORM": "Snowstorm" },
+  "command": {
+    "placeholder": "Tell Basar what to do…",
+    "send": "Send",
+    "mic": "Speak to Basar",
+    "listening": "Listening…",
+    "thinking": "Basar is listening…",
+    "try": "Try",
+    "ai": "AI",
+    "local": "Offline",
+    "aiTitle": "Understood by {provider}",
+    "localTitle": "Understood by the built-in parser, no internet needed"
+  },
+  "quick": { "gather": "Gather", "home": "Home", "protect": "Protect", "follow": "Follow", "stop": "Stop" },
+  "dog": {
+    "IDLE": "Waiting", "LISTENING": "Listening to you", "FOLLOW_PLAYER": "Following you", "MOVE_TO": "On his way", "GATHER": "Gathering {n}", "DRIVE_TO_PEN": "Driving {n} home",
+    "FIND_LAMB": "Tracking the lamb", "PROTECT": "Guarding the flock", "CHASE_WOLF": "Chasing the wolf", "RETURN": "Coming to you", "STOP": "Holding still", "SIT": "Sitting", "CELEBRATE": "Happy", "holding": "Holding {n} sheep"
+  },
+  "feedback": {
+    "CALL": "Basar pricks up his ears.",
+    "GATHER": "Basar circles out to gather the sheep.",
+    "GATHER_AT": "Basar heads for the sheep {place}.",
+    "DRIVE_TO_PEN": "Basar takes the sheep home.",
+    "DRIVE_TO_PEN_AT": "Basar brings home the sheep {place}.",
+    "FIND_LAMB": "Basar puts his nose to the ground.",
+    "PROTECT": "Basar stands guard over the flock.",
+    "CHASE_WOLF": "Basar goes after the wolf!",
+    "RETURN": "Basar runs back to you.",
+    "FOLLOW": "Basar falls in beside you.",
+    "MOVE_TO": "Basar runs {place}.",
+    "STOP": "Basar stops.",
+    "SIT": "Basar sits down.",
+    "PRAISE": "Basar wags his tail. He will run faster for you!",
+    "gathered": "The group is together. Tell Basar to bring them home.",
+    "append": "Basar will do that next."
+  },
+  "place": {
+    "GER": "by the ger", "PEN": "by the pen", "RIVER": "by the river", "BRIDGE": "by the bridge", "TREES": "near the trees", "ROCKS": "near the rocks", "HILL": "on the hill",
+    "NORTH_FIELD": "in the north", "SOUTH_FIELD": "in the south", "EAST_FIELD": "in the east", "WEST_FIELD": "in the west", "LEFT": "on the left", "RIGHT": "on the right", "FAR_BANK": "across the river", "NEAR_PLAYER": "near you"
+  },
+  "label": { "GER": "Ger", "PEN": "Pen", "RIVER": "River", "BRIDGE": "Bridge", "TREES": "Trees", "ROCKS": "Rocks", "HILL": "Hill", "FAR_BANK": "Across the river" },
+  "reject": {
+    "NO_SHEEP": "Basar sees no sheep there.",
+    "NO_SHEEP_THIS_SIDE": "No sheep left on this side. Try “the sheep across the river”.",
+    "NO_WOLF": "There is no wolf around.",
+    "NO_LAMB": "No lamb is missing.",
+    "LAMB_ALREADY_FOUND": "The lamb is already with the flock.",
+    "NOT_UNDERSTOOD": "Basar tilts his head. Try “gather the sheep” or “bring them home”.",
+    "MIC_DENIED": "The microphone is off. You can type to Basar instead.",
+    "MIC_UNSUPPORTED": "Voice input is not available in this browser. Type to Basar instead.",
+    "MIC_EMPTY": "Basar did not hear anything. Try again.",
+    "SAVE_FAILED": "Progress could not be saved in this browser."
+  },
+  "hint": {
+    "gather": "Gather the sheep", "home": "Bring them home", "both": "Gather the sheep, then bring them home", "lamb": "Find the lost lamb", "wolf": "Chase the wolf away", "far": "Bring the sheep across the river home"
+  },
+  "tutorial": {
+    "call": "Call Basar",
+    "callHow": "Press E or tap here",
+    "gather": "Now tell him what to do",
+    "gatherHow": "Type it, say it, or press 1",
+    "watch": "Watch him circle the flock",
+    "home": "They are together. Send them home",
+    "homeHow": "“Bring them home”, or press 2",
+    "done": "The first one is home. You and Basar can do this!",
+    "skip": "Skip tutorial"
+  },
+  "result": { "victory": "Victory", "defeat": "The storm has come", "missing": "{n} still out there", "saved": "Sheep home", "time": "Time left", "score": "Score", "newBest": "New best", "retry": "Try Again", "restart": "Play Again", "next": "Next Level", "menu": "Main Menu" },
+  "pause": { "title": "Paused", "resume": "Resume", "restart": "Restart level" },
+  "settings": { "music": "Music", "sfx": "Sound effects", "voice": "Narration", "subtitles": "Subtitles", "quality": "Graphics", "low": "Low", "medium": "Medium", "high": "High", "camera": "Zoom speed", "motion": "Reduced motion", "on": "On", "off": "Off", "reset": "Reset progress", "resetConfirm": "Press again to erase" },
+  "how": {
+    "intro": "Basar is your hands. Tell him what you want in your own words, in English or Mongolian, typed or spoken.",
+    "points": [
+      "Basar can hold one group of up to 12 sheep at a time.",
+      "Gather first: nearby groups join up and walk home faster.",
+      "He only sees your side of the river. Tell him to look across it.",
+      "While he looks for the lamb or chases a wolf, nobody is herding.",
+      "Your whistle calms the flock and holds a wolf back for a moment.",
+      "Praise him now and then. A happy dog runs faster."
+    ],
+    "keys": { "move": "Walk", "zoom": "Zoom", "call": "Call Basar", "whistle": "Whistle", "voice": "Speak a command", "type": "Type a command", "quick": "Quick commands", "pause": "Pause", "click": "Click" }
+  },
+  "credits": {
+    "made": "A game by Nomad AI, made for the Ultimate AI Game Hackathon 2027.",
+    "lines": ["Every model, animation, sound effect and melody is generated by our own code.", "Built with Three.js, Vite, TypeScript and Zod.", "Type set in Alegreya and Alegreya Sans by Juan Pablo del Peral, SIL Open Font License.", "Developed together with Claude Code."],
+    "thanks": "For the herders of Mongolia and their four-eyed dogs."
+  },
+  "cinema": {
+    "skip": "Skip",
+    "intro1": "On the vast Mongolian steppe,",
+    "intro2": "a herder and his faithful companion Basar watch over their flock.",
+    "intro3": "A storm is coming.",
+    "intro4": "Before darkness falls, bring them all home.",
+    "end1": "The storm has passed.",
+    "end2": "Not every hero wears a cape.",
+    "end3": "Some have four paws."
+  },
+  "voice": {
+    "intro": "On the vast Mongolian steppe, a herder and his faithful companion Basar watch over their flock. A storm is coming. Before darkness falls, bring them all home.",
+    "start1": "Call Basar, and bring your first herd home.",
+    "start2": "A lamb is missing. Basar can find it.",
+    "start3": "There are wolf tracks in the grass. Stay alert.",
+    "start4": "The ice is thin. Bring them over the bridge.",
+    "start5": "This is the big one. Bring everyone home.",
+    "storm": "The storm is approaching.",
+    "missing": "{count} sheep are still missing.",
+    "missingOne": "One sheep is still missing.",
+    "lamb": "Basar found the lost lamb.",
+    "wolf": "A wolf is approaching the herd.",
+    "wolfGone": "The wolf is gone. Good boy, Basar.",
+    "half": "Half the flock is home.",
+    "seconds30": "Thirty seconds left!",
+    "win": "All your sheep are safe.",
+    "winLast": "You and Basar did it!",
+    "lose": "The storm is here. We will try again.",
+    "ending": "Not every hero wears a cape. Some have four paws."
+  },
+  "numbers": ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+}

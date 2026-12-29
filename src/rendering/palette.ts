@@ -1,0 +1,17 @@
+export const C = {
+  grass: 0x84a95c,
+  grassDark: 0x527b43,
+  gold: 0xe9bc65,
+  beige: 0xf5e6c8,
+  sky: 0x91c8db,
+  wood: 0x8b6041,
+  woodDark: 0x5f3f2a,
+  navy: 0x192b32,
+  red: 0xb94432,
+  snow: 0xf4f7f8,
+  felt: 0xf3ecdd,
+  tan: 0xc08a4c,
+  dirt: 0xb99763,
+  rock: 0x8d9189,
+  coat: 0x1d2024,
+} as const;
