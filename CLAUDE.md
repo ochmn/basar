@@ -27,7 +27,7 @@ npm run scan:secrets
 - `World.issue(actions)` is the only way commands enter the game, whoever understood them.
 - Rendering, sound and UI read the world and listen to `world.events`. They do not change it. Cinematics are the exception: they place actors after or before play.
 - Modules reachable from `api/` need `.js` on relative imports, because Vercel runs them as plain Node ESM.
-- The music is a bowed morin khuur (`src/audio/khuur.ts`), in long-song and tatlaga style. No plucked strings or flute: they read as Chinese, not Mongolian.
+- The music is computed khöömii with a soft bowed morin khuur (`src/audio/khuur.ts`). Never use recordings without a written licence. No plucked strings or flute: they read as Chinese, not Mongolian.
 - Every visible string lives in both `src/i18n/en.json` and `mn.json`.
 - After changing anything in `Config.ts`, `levels/` or herding code, run the simulation. A single "gather all" must never win.
 - In everyday Mongolian "баруун/зүүн" are right/left. Only with "зүг" are they west/east.

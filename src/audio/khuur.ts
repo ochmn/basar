@@ -1,7 +1,8 @@
 /**
- * The score: a morin khuur, the Mongolian horsehead fiddle, computed as a bowed string rather than sampled.
- * Two original pieces. "Steppe" follows the long song (urtyn duu): free, held notes with slides, wide vibrato
- * and trills over an open string. "Ride" follows tatlaga: the bow gallops long-short-short across two strings.
+ * The score: khöömii, Mongolian throat singing, answered by a soft morin khuur, the horsehead fiddle. Both are
+ * computed, nothing is sampled. "Steppe" is calm: the singer holds a drone and whistles a melody out of its
+ * overtones, the fiddle replies in the manner of the long song (urtyn duu). "Ride" follows tatlaga: the bow gallops
+ * long-short-short across two strings under the voice. The melodies are original.
  * There are no plucked strings and no flute. Pure arithmetic, so it runs in a worker, in Node and in tests.
  */
 export const MUSIC_RATE = 32_000;
@@ -91,15 +92,15 @@ export interface Note {
   orn?: Ornament;
   /** Continue the same bow stroke and slide into the pitch. */
   slur?: boolean;
-  /** Short, biting strokes for the gallop. */
+  /** Short strokes for the gallop. */
   short?: boolean;
 }
 
-/** Plays one string's notes into `out`. */
-export const bow = (out: Float32Array, notes: readonly Note[], gain: number, seed = 1): void => {
+/** Plays one string's notes into `out`. `soft` from 0 to 1 darkens the tone and rounds the start of each stroke. */
+export const bow = (out: Float32Array, notes: readonly Note[], gain: number, seed = 1, soft = 0): void => {
   const rnd = random(seed);
   const string = new BowedString();
-  const body = BODY.map(([f, q, g]) => new Resonator(f, q, g));
+  const body = BODY.map(([f, q, g]) => new Resonator(f, q, g * (1 - soft * Math.min(0.85, f / 2200))));
   let pitch = semis(notes[0]!.degree);
   let speed = 0;
   let direction = 1;
@@ -140,14 +141,14 @@ export const bow = (out: Float32Array, notes: readonly Note[], gain: number, see
     const release = !following?.slur && left < (n.short ? 0.02 : 0.05);
     const wanted = sounding && !release ? direction * (0.05 + 0.2 * n.force) * swell : 0;
     const force = 0.55 + 0.25 * n.force;
-    const tau = n.short ? 0.007 : sounding ? 0.035 : 0.06;
+    const tau = n.short ? 0.007 + soft * 0.006 : sounding ? 0.035 + soft * 0.06 : 0.06 + soft * 0.05;
     const k = 1 - Math.exp(-1 / SR / tau);
     for (let j = 0; j < STEP && i + j < end; j++) {
       const f = freq + ((next - freq) * j) / STEP;
       speed += (wanted - speed) * k;
       hair += (rnd() * 2 - 1 - hair) * 0.35;
-      const x = string.tick(f, speed * (1 + hair * 0.16), force);
-      let y = x * 0.16;
+      const x = string.tick(f, speed * (1 + hair * (0.16 - soft * 0.1)), force);
+      let y = x * 0.16 * (1 - soft * 0.8);
       for (const r of body) y += r.tick(x);
       const at = (i + j) >> 1;
       if (at < out.length) out[at]! += y * gain * 0.5;
@@ -156,24 +157,77 @@ export const bow = (out: Float32Array, notes: readonly Note[], gain: number, see
   }
 };
 
-/** Khöömii under the fiddle: a low sung drone in which one overtone at a time whistles. */
-const khoomii = (out: Float32Array, at: number, dur: number, overtones: readonly number[], gain: number): void => {
-  const n0 = Math.floor(at * MUSIC_RATE);
-  const count = Math.min(out.length - n0, Math.floor(dur * MUSIC_RATE));
-  const phase = new Float64Array(17);
-  let peak = overtones[0]!;
-  for (let i = 0; i < count; i++) {
-    const t = i / MUSIC_RATE;
-    const target = overtones[Math.min(overtones.length - 1, Math.floor((t / dur) * overtones.length))]!;
-    peak += (target - peak) * 0.00025;
-    const f = LOW * (1 + 0.004 * Math.sin(2 * Math.PI * 4.7 * t));
-    let y = 0;
-    for (let h = 1; h <= 16; h++) {
-      phase[h] = (phase[h]! + (f * h) / MUSIC_RATE) % 1;
-      const formant = 0.5 / h + 0.9 * Math.exp(-(((h - peak) / 0.42) ** 2));
-      y += Math.sin(2 * Math.PI * phase[h]!) * formant;
+/** The singer's drone, D♭3. Its overtones 6, 8, 9, 10 and 12 all belong to the fiddle's scale. */
+export const DRONE = 138.59;
+
+/** One breath of throat singing. */
+export interface Breath {
+  at: number;
+  /** [overtone, seconds]: which harmonic of the drone whistles, and for how long. */
+  melody: readonly (readonly [number, number])[];
+  /** Kharkhiraa: the false folds add a growl an octave below. */
+  growl?: number;
+}
+
+/**
+ * Khöömii. The voice is a buzz with every harmonic in it. It opens on a vowel, then tongue and lips close into a
+ * resonance so narrow that a single overtone rings out above the drone, and the melody walks along the overtones.
+ */
+export const khoomii = (out: Float32Array, breaths: readonly Breath[], gain: number, seed = 1): void => {
+  const rnd = random(seed);
+  const H = 34;
+  const amp = new Float64Array(H + 1);
+  const aim = new Float64Array(H + 1);
+  let hiss = 0;
+  for (const { at, melody, growl = 0 } of breaths) {
+    const dur = melody.reduce((n, [, d]) => n + d, 0);
+    const n0 = Math.floor(at * MUSIC_RATE);
+    const count = Math.floor(dur * MUSIC_RATE);
+    let theta = 0;
+    let peak = melody[0]![0];
+    let wander = 0;
+    amp.fill(0);
+    let step = 0;
+    let until = melody[0]![1];
+    for (let i = 0; i < count && n0 + i < out.length; i += STEP) {
+      const t = i / MUSIC_RATE;
+      while (t >= until && step < melody.length - 1) until += melody[++step]![1];
+      // The tongue glides, it does not jump: overtones in between flash past.
+      peak += (melody[step]![0] - peak) * (1 - Math.exp(-STEP / MUSIC_RATE / 0.045));
+      wander += (rnd() - 0.5) * 0.0016 - wander * 0.03;
+      const settled = Math.min(1, Math.max(0, (t - 0.25) / 0.9));
+      const quiver = Math.sin(2 * Math.PI * 5.6 * t) * Math.min(1, t / 2);
+      const f = DRONE * (1 - 0.05 * Math.exp(-t / 0.09) + 0.0045 * quiver + wander);
+      const level = Math.min(1, t / 0.22) * Math.min(1, Math.max(0, dur - t) / 0.45);
+      for (let h = 1; h <= H; h++) {
+        const hz = h * DRONE;
+        const buzz = h ** -0.55;
+        const vowel = Math.exp(-(((hz - 420) / 260) ** 2)) + 0.5 * Math.exp(-(((hz - 1050) / 330) ** 2)) * (1 - 0.75 * settled) + 0.1 * Math.exp(-(((hz - 2900) / 500) ** 2)) + 0.03;
+        const whistle = 2 * settled * (1 + 0.18 * quiver) * Math.exp(-(((h - peak) / 0.62) ** 2));
+        // Closing the resonance starves the overtones around the ringing one.
+        const starved = hz > 560 && hz < 2300 ? 1 - 0.6 * settled : 1;
+        aim[h] = level * buzz * (vowel * starved * 0.62 + whistle);
+      }
+      const turn = (2 * Math.PI * f) / MUSIC_RATE;
+      for (let j = 0; j < STEP && n0 + i + j < out.length; j++) {
+        theta += turn;
+        const c = 2 * Math.cos(theta);
+        let before = 0;
+        let now = Math.sin(theta);
+        let y = 0;
+        for (let h = 1; h <= H; h++) {
+          amp[h]! += (aim[h]! - amp[h]!) * 0.012;
+          y += now * amp[h]!;
+          const next = c * now - before;
+          before = now;
+          now = next;
+        }
+        if (growl) y += growl * level * (Math.sin(theta / 2) * 0.5 + Math.sin(theta * 1.5) * 0.55 + Math.sin(theta * 2.5) * 0.4 + Math.sin(theta * 3.5) * 0.22);
+        hiss += (rnd() * 2 - 1 - hiss) * 0.3;
+        // Air escapes in pulses with the voice.
+        out[n0 + i + j]! += gain * (y + hiss * 0.05 * level * (0.6 + 0.4 * Math.sin(theta)));
+      }
     }
-    out[n0 + i]! += y * gain * Math.min(1, t / 1.6, (dur - t) / 1.8);
   }
 };
 
@@ -189,13 +243,20 @@ const hoof = (out: Float32Array, at: number, gain: number, low: number, rnd: () 
   }
 };
 
-/** [degree, beats, ornament, slurred] or a rest. */
-type Sung = readonly [degree: number | null, beats: number, orn?: Ornament | null, slur?: boolean];
-
-const LONG_SONG: readonly (readonly Sung[])[] = [
-  [[5, 4], [7, 1, null, true], [8, 5, 'grace'], [10, 3, 'trill'], [8, 1, null, true], [7, 1, null, true], [8, 4, 'fall'], [null, 2]],
-  [[10, 2, 'grace'], [12, 5, 'trill'], [10, 1.5, null, true], [8, 0.5, null, true], [10, 5], [7, 1, null, true], [8, 3, 'fall'], [null, 2]],
-  [[8, 3, 'grace'], [7, 1, null, true], [5, 2, null, true], [3, 1], [7, 3, 'trill'], [5, 6], [null, 2]],
+/** [degree, beats, ornament, slurred] */
+type Sung = readonly [degree: number, beats: number, orn?: Ornament | null, slur?: boolean];
+/** The fiddle's replies, in long-song manner. */
+const REPLY: readonly (readonly Sung[])[] = [
+  [[8, 3, 'grace'], [7, 1, null, true], [5, 2, null, true], [7, 1, null, true], [8, 2, null, true], [6, 5, 'fall']],
+  [[10, 2, 'grace'], [8, 1, null, true], [9, 3, 'trill'], [8, 1, null, true], [7, 1, null, true], [5, 1, null, true], [6, 5]],
+  [[5, 2], [7, 1, null, true], [8, 4, 'trill'], [7, 1, null, true], [5, 2, null, true], [3, 1, null, true], [5, 5]],
+];
+/** The singer's phrases as [overtone, beats], one breath each. */
+const SONG: readonly (readonly (readonly [number, number])[])[] = [
+  [[8, 3], [9, 1], [10, 3], [9, 1], [8, 2], [6, 3]],
+  [[8, 1], [9, 1], [10, 2], [12, 4], [10, 1], [9, 1], [8, 4]],
+  [[12, 3], [10, 1], [12, 1], [10, 2], [9, 1], [8, 1], [9, 4]],
+  [[10, 2], [9, 1], [8, 2], [6, 2], [8, 1], [9, 1], [8, 5]],
 ];
 /** One degree per beat for the galloping bow. */
 const LINE = {
@@ -229,60 +290,69 @@ const finish = (data: Float32Array, loudness: number): Float32Array => {
   return data;
 };
 
+const breath = (phrase: readonly (readonly [number, number])[], at: number, beat: number, growl = 0): Breath => ({ at, melody: phrase.map(([o, b]) => [o, b * beat] as const), growl });
+const length = (phrase: readonly (readonly unknown[])[]): number => phrase.reduce((n, p) => n + (p[1] as number), 0);
+/** Long, quiet strokes on one string from `at` to `end`. */
+const pedal = (at: number, end: number, degree: number, stroke: number, force = 0.32): Note[] => {
+  const n = Math.max(1, Math.round((end - at) / stroke));
+  const dur = (end - at) / n;
+  return Array.from({ length: n }, (_, i) => ({ at: at + i * dur, dur, degree, force }));
+};
+
 export const steppe = (): Piece => {
-  const beat = 60 / 63;
+  const beat = 60 / 62;
+  const breaths: Breath[] = [];
   const notes: Note[] = [];
-  let t = 1.2;
-  const phrases: { at: number; end: number }[] = [];
-  for (const phrase of LONG_SONG) {
-    const at = t;
-    for (const [degree, beats, orn, slur] of phrase) {
-      if (degree !== null) notes.push({ at: t, dur: beats * beat, degree, force: 0.62 + (degree > 9 ? 0.12 : 0), ...(orn ? { orn } : {}), ...(slur ? { slur } : {}) });
+  let t = 2.2;
+  const sing = (i: number): void => {
+    breaths.push(breath(SONG[i]!, t, beat));
+    t += (length(SONG[i]!) + 1) * beat;
+  };
+  const reply = (i: number): void => {
+    for (const [degree, beats, orn, slur] of REPLY[i]!) {
+      notes.push({ at: t, dur: beats * beat, degree, force: 0.42, ...(orn ? { orn } : {}), ...(slur ? { slur } : {}) });
       t += beats * beat;
     }
-    phrases.push({ at, end: t });
-  }
-  const trot = 60 / 92;
-  const walkAt = t + 0.6;
-  const walk = tatlaga([...LINE.e, ...LINE.a, ...LINE.c, ...LINE.e], walkAt, trot, 0.5, true);
-  const loop = walkAt + 32 * trot + 1.8;
-  const data = new Float32Array(Math.ceil((loop + 2.5) * MUSIC_RATE));
-  bow(data, notes, 1, 11);
-  // The open string sounds under each phrase in slow strokes, as a player leans on both strings.
-  const drone: Note[] = phrases.flatMap(({ at, end }) => {
-    const strokes = Math.max(1, Math.round((end - at) / 4.2));
-    const dur = (end - at - 0.4) / strokes;
-    return Array.from({ length: strokes }, (_, i) => ({ at: at + i * dur, dur, degree: 0, force: 0.4 }));
-  });
-  bow(data, drone, 0.42, 12);
-  khoomii(data, phrases[1]!.at - 1.5, phrases[1]!.end - phrases[1]!.at + 2, [6, 8, 9, 8, 6, 8, 12, 9, 8], 0.022);
-  bow(data, walk.top, 0.8, 13);
-  bow(data, walk.open, 0.32, 14);
-  return { data: finish(data, 0.13), loop };
+    t += 1.2 * beat;
+  };
+  sing(0); sing(1); reply(0); sing(2); sing(3); reply(1);
+  // Then the horse walks for a while under one more verse.
+  const trot = 60 / 84;
+  const walkAt = t;
+  const walk = tatlaga([...LINE.e, ...LINE.c, ...LINE.a, ...LINE.e], walkAt, trot, 0.4, true);
+  breaths.push(breath(SONG[1]!, walkAt + 4 * trot, trot), breath(SONG[3]!, walkAt + 16 * trot, trot));
+  t = walkAt + 32.5 * trot;
+  reply(2);
+  const loop = t;
+  const data = new Float32Array(Math.ceil((loop + 3) * MUSIC_RATE));
+  khoomii(data, breaths, 0.2, 10);
+  bow(data, notes, 0.72, 11, 0.8);
+  // Both open strings of the fiddle breathe under everything: D♭ with the voice.
+  bow(data, [...pedal(0.3, walkAt - 0.3, 1, 5), ...pedal(walkAt + 32.5 * trot, loop - 0.4, 0, 5)], 0.3, 12, 1);
+  bow(data, walk.top, 0.34, 13, 0.9);
+  bow(data, walk.open, 0.16, 14, 1);
+  return { data: finish(data, 0.12), loop };
 };
 
 export const ride = (): Piece => {
-  const beat = 60 / 118;
-  const order = [LINE.a, LINE.b, LINE.c, LINE.a, LINE.d, LINE.d, LINE.e, LINE.b];
-  const line = [...order, ...order].flat();
+  const beat = 60 / 110;
+  const line = [LINE.a, LINE.b, LINE.c, LINE.a, LINE.e, LINE.c, LINE.d, LINE.b, LINE.a, LINE.c, LINE.e, LINE.b].flat();
   const start = 0.1;
   const loop = line.length * beat;
   const data = new Float32Array(Math.ceil((loop + 1.5) * MUSIC_RATE));
-  const { top, open } = tatlaga(line, start, beat, 0.85, false);
-  bow(data, top, 1, 21);
-  bow(data, open, 0.42, 22);
-  // The second time through, a low fiddle answers an octave down in long strokes.
-  const low: Note[] = [];
-  for (let i = line.length / 2; i < line.length; i += 2) low.push({ at: start + i * beat, dur: beat * 2, degree: line[i]! - 5, force: 0.7 });
-  bow(data, low, 0.6, 23);
+  const { top, open } = tatlaga(line, start, beat, 0.6, false);
+  bow(data, top, 0.62, 21, 0.6);
+  bow(data, open, 0.26, 22, 0.8);
+  // The voice rides on top, quicker than in calm weather and with a growl under it.
+  khoomii(data, [8, 24, 48, 64, 80].map((b, i) => breath(SONG[i % 4]!, start + b * beat, beat, 0.32)), 0.24, 23);
   const rnd = random(24);
   for (let i = 0; i < line.length; i++) {
     const at = start + i * beat;
-    hoof(data, at, i % 4 === 0 ? 0.3 : 0.2, i % 4 === 0 ? 62 : 74, rnd);
-    hoof(data, at + beat / 2, 0.1, 88, rnd);
-    hoof(data, at + beat * 0.75, 0.13, 82, rnd);
+    hoof(data, at, i % 4 === 0 ? 0.19 : 0.13, i % 4 === 0 ? 62 : 74, rnd);
+    hoof(data, at + beat / 2, 0.06, 88, rnd);
+    hoof(data, at + beat * 0.75, 0.08, 82, rnd);
   }
-  return { data: finish(data, 0.15), loop };
+  return { data: finish(data, 0.13), loop };
 };
 
 /** Two galloping bars and a whinny, for a herd that is home. */
@@ -291,7 +361,7 @@ export const triumph = (): Piece => {
   const { top, open } = tatlaga([5, 8, 10, 12], 0.03, beat, 0.9, false);
   const at = 0.03 + 4 * beat;
   const data = new Float32Array(Math.ceil((at + 3.2) * MUSIC_RATE));
-  bow(data, [...top, { at, dur: 1.5, degree: 11, force: 0.9, orn: 'neigh' }], 1, 31);
-  bow(data, [...open, { at, dur: 2.2, degree: 5, force: 0.6 }], 0.42, 32);
-  return { data: finish(data, 0.16), loop: at + 2.4 };
+  bow(data, [...top, { at, dur: 1.5, degree: 11, force: 0.9, orn: 'neigh' }], 1, 31, 0.4);
+  bow(data, [...open, { at, dur: 2.2, degree: 5, force: 0.6 }], 0.42, 32, 0.6);
+  return { data: finish(data, 0.14), loop: at + 2.4 };
 };

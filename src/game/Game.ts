@@ -288,7 +288,9 @@ export class Game {
     off();
     if (refused) return;
     this.sfx.accepted();
-    this.hud.say(o.append ? t('feedback.append') : (o.feedback ?? this.describe(o.actions)), 'ok', source);
+    // Models garble Mongolian words now and then, so in Mongolian the game always uses its own sentences.
+    const wording = language() === 'en' && o.language === 'en' ? o.feedback : null;
+    this.hud.say(o.append ? t('feedback.append') : (wording ?? this.describe(o.actions)), 'ok', source);
     this.gesture(o.actions[0]!);
   }
 

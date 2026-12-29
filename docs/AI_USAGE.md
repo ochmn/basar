@@ -23,7 +23,7 @@ No generated images, videos, voices or samples are in the repository.
 
 ## Limits
 
-- A model only names goals. It cannot change positions, score, time or outcome.
+- A model only names goals. In English its one-line description may be shown; in Mongolian the game shows its own sentences, because the model sometimes garbles words. It cannot change positions, score, time or outcome.
 - Text sent to the provider is the command and a description of the field. No personal data, no account.
 - Microphone audio is recorded only while the button is active and is not stored by the game. The browser's own recogniser may send audio to the browser vendor.
 - English narrator: George, a stock ElevenLabs voice. Mongolian narrator: a cloned voice from the team's own ElevenLabs account, chosen by the owner.

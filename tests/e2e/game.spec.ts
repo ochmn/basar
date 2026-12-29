@@ -151,6 +151,15 @@ test('12. AI answers loose sentences; when it fails the game stays playable and 
   expect(calls).toBe(2);
 });
 
+test('12b. in Mongolian the game uses its own sentence, whatever the model wrote', async ({ page }) => {
+  await open(page, { save: { lang: 'mn' }, ai: 'Claude' });
+  await page.route('**/api/command', (r) => r.fulfill({ json: { provider: 'Claude', reply: { understood: true, language: 'mn', actions: [{ type: 'DRIVE_TO_PEN' }], feedback: 'Basar хонminыг хөтлөв.' } } }));
+  await page.click(id('play'));
+  await type(page, 'нөгөө хэдийг маань хоргүй газар нь хүргээд өгөөч');
+  await expect(page.locator(id('feedback'))).toHaveText('Басар хонио хашаа руу тууж байна.');
+  await expect(page.locator(id('source'))).toHaveText('AI · Claude');
+});
+
 test('13. a refused microphone explains itself and typing still works', async ({ page }) => {
   await open(page, { save: {} });
   await page.route('**/api/status', (r) => r.fulfill({ json: { ai: null, voice: { en: false, mn: false }, transcribe: true } }));

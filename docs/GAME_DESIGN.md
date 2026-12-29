@@ -35,4 +35,4 @@ Sheep +100, lamb +250, wolf chased off +150 once per attack, each second left +5
 
 ## Feeling
 
-Morning light, then wind, then snow. The music is a morin khuur, the horsehead fiddle: a slow long song in calm weather, a galloping tatlaga as the storm comes, a horse's whinny on the strings when the herd is home. No plucked zither and no flute. Snow never hides the middle of the screen. Basar never speaks: ears, head, tail and bark say it all.
+Morning light, then wind, then snow. The music is khöömii, throat singing, answered by a soft morin khuur, the horsehead fiddle: slow in calm weather, over a galloping tatlaga as the storm comes, a horse's whinny on the strings when the herd is home. No plucked zither and no flute. Snow never hides the middle of the screen. Basar never speaks: ears, head, tail and bark say it all.

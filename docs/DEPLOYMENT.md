@@ -2,7 +2,7 @@
 
 Live since 29 December 2026 at https://basar-blue.vercel.app. Claude and ElevenLabs are switched on.
 
-New commits can be deployed with `vercel deploy --prod` only after the GitHub account `ochmn` is connected to the Vercel account (Account Settings, Authentication). Vercel blocks deployments whose commit author it does not know. After changing a variable, `vercel redeploy <url>` is enough.
+Deploy new commits with `vercel deploy --prod`. The GitHub account `ochmn` is connected to the Vercel account, and it must stay so: Vercel blocks deployments whose commit author it does not know. After changing a variable, `vercel redeploy <url>` is enough.
 
 The repository is not connected to Vercel, so a push does not deploy by itself.
 

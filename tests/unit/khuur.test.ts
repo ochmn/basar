@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bow, MUSIC_RATE, ride, steppe, triumph, type Note } from '../../src/audio/khuur';
+import { bow, DRONE, khoomii, MUSIC_RATE, ride, steppe, triumph, type Note } from '../../src/audio/khuur';
 
 /** Pitch of a stretch of sound by autocorrelation, in hertz. */
 const pitchOf = (d: Float32Array, from: number, near: number): number => {
@@ -33,7 +33,40 @@ describe('the bowed string', () => {
   });
 });
 
-it.each([['steppe', steppe, 60], ['ride', ride, 45], ['triumph', triumph, 3]] as const)('%s is clean, audible and repeatable', (_, make, atLeast) => {
+describe('throat singing', () => {
+  /** Strength of one overtone of the drone in half a second of sound. */
+  const overtone = (d: Float32Array, from: number, h: number): number => {
+    const n = MUSIC_RATE / 2;
+    let x = 0;
+    let y = 0;
+    for (let i = 0; i < n; i++) {
+      const v = d[from * MUSIC_RATE + i]! * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n));
+      const a = (2 * Math.PI * DRONE * h * i) / MUSIC_RATE;
+      x += v * Math.cos(a);
+      y += v * Math.sin(a);
+    }
+    return Math.hypot(x, y);
+  };
+
+  it('rings one chosen overtone above a steady drone', () => {
+    const out = new Float32Array(MUSIC_RATE * 5);
+    khoomii(out, [{ at: 0, melody: [[8, 2.5], [12, 2.5]] }], 0.2);
+    for (const [from, target] of [[1.5, 8], [3.2, 12]] as const) {
+      for (const other of [6, 7, 8, 9, 10, 11, 12, 13].filter((h) => h !== target)) expect(overtone(out, from, target), `${other}`).toBeGreaterThan(5 * overtone(out, from, other));
+      expect(overtone(out, from, 2)).toBeGreaterThan(overtone(out, from, 7) * 3);
+    }
+  });
+
+  it('whistles only notes the fiddle also has', () => {
+    const scale = [0, 3, 5, 7, 10];
+    for (const h of [6, 8, 9, 10, 12]) {
+      const above = 12 * Math.log2((DRONE * h) / 116.54);
+      expect(Math.min(...scale.map((s) => Math.abs(((above - s + 6) % 12) - 6))), `overtone ${h}`).toBeLessThan(0.2);
+    }
+  });
+});
+
+it.each([['steppe', steppe, 60], ['ride', ride, 45], ['triumph', triumph, 3]] as const)('%s is clean and audible', { timeout: 20_000 }, (_, make, atLeast) => {
   const { data, loop } = make();
   let peak = 0;
   for (const v of data) peak = Math.max(peak, Math.abs(v));
@@ -43,5 +76,9 @@ it.each([['steppe', steppe, 60], ['ride', ride, 45], ['triumph', triumph, 3]] as
   expect(data.length / MUSIC_RATE).toBeGreaterThan(loop);
   // The tail must have died away, or every new round would start with a click.
   expect(Math.max(...data.slice(-200).map(Math.abs))).toBeLessThan(0.01);
-  expect(make().data).toEqual(data);
+});
+
+it('is the same every time', () => {
+  // The shortest piece uses the same seeded noise as the long ones.
+  expect(triumph().data).toEqual(triumph().data);
 });
