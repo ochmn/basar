@@ -67,12 +67,13 @@ Tried by hand on 29 December 2026 on the local server. Automated tests never cal
 | ElevenLabs `eleven_v4` | 52 narrator lines | All generated. Opening and first level line played from the clips in both languages |
 | ElevenLabs `scribe_v3` | 16 of those clips to `/api/transcribe` | English matched, except the spelling "Bassar". Mongolian matched, except `lamb`, where three words came back wrong, and one spelling of "Басар" |
 
+The same services on the live site, same day: 14 loose sentences, 13 answered by Claude in 0.8 to 4.4 s. One got no answer in time, and the game fell back to "Offline" as designed. Scribe transcribed one clip per language correctly. A cross-site request was refused.
+
 ## Not tested
 
 - Gemini with a real key. Requests and replies were checked against simulated responses only.
 - The narration by ear. It was only transcribed back.
 - Speech recognition with a real voice, in either language.
 - Safari, Firefox, Edge and real phones or slower computers.
-- Claude and ElevenLabs on the deployed site. Its keys are not set yet; there the functions correctly answer "offline".
 - Play by people. Difficulty is judged only by the bot.
 - How the music and effects sound. Only their levels were measured.

@@ -1,14 +1,8 @@
 # Deployment (Vercel)
 
-Live since 29 December 2026 at https://basar-blue.vercel.app. Every setting except the two API keys is in place, so the live game uses the local parser and the recorded narration until the owner adds them.
+Live since 29 December 2026 at https://basar-blue.vercel.app. Claude and ElevenLabs are switched on.
 
-First connect the GitHub account `ochmn` to the Vercel account (Account Settings, Authentication). Vercel blocks deployments whose commit author it does not know. Then:
-
-```
-vercel env add ANTHROPIC_API_KEY production
-vercel env add ELEVENLABS_API_KEY production
-vercel deploy --prod
-```
+New commits can be deployed with `vercel deploy --prod` only after the GitHub account `ochmn` is connected to the Vercel account (Account Settings, Authentication). Vercel blocks deployments whose commit author it does not know. After changing a variable, `vercel redeploy <url>` is enough.
 
 The repository is not connected to Vercel, so a push does not deploy by itself.
 
