@@ -1,6 +1,8 @@
 # Deployment (Vercel)
 
-Live since 29 December 2026 at https://basar-blue.vercel.app. Every setting except the two API keys is in place, so the live game uses the local parser and the recorded narration until the owner adds them:
+Live since 29 December 2026 at https://basar-blue.vercel.app. Every setting except the two API keys is in place, so the live game uses the local parser and the recorded narration until the owner adds them.
+
+First connect the GitHub account `ochmn` to the Vercel account (Account Settings, Authentication). Vercel blocks deployments whose commit author it does not know. Then:
 
 ```
 vercel env add ANTHROPIC_API_KEY production
