@@ -4,7 +4,7 @@ import type { SaveSystem, Settings } from '../systems/SaveSystem';
 import type { Lang, LevelId } from '../types';
 import { h, icon } from './dom';
 
-export type ScreenName = 'menu' | 'levels' | 'how' | 'settings' | 'credits' | 'pause' | 'result';
+export type ScreenName = 'menu' | 'levels' | 'how' | 'settings' | 'heritage' | 'credits' | 'pause' | 'result';
 
 export interface ResultData {
   level: LevelId;
@@ -46,7 +46,7 @@ export class Screens {
   }
 
   show(name: ScreenName, result?: ResultData): void {
-    if (name !== 'settings' && name !== 'how' && name !== 'levels' && name !== 'credits') this.from = name;
+    if (name !== 'settings' && name !== 'how' && name !== 'levels' && name !== 'heritage' && name !== 'credits') this.from = name;
     if (result) this.outcome = result;
     this.current = name;
     this.draw(true);
@@ -100,6 +100,7 @@ export class Screens {
         started ? button(t('menu.play'), () => this.show('levels'), 'play') : null,
         button(t('menu.how'), () => this.show('how'), 'how'),
         button(t('menu.settings'), () => this.show('settings'), 'settings'),
+        button(t('menu.heritage'), () => this.show('heritage'), 'heritage'),
         button(t('menu.credits'), () => this.show('credits'), 'credits')),
       this.languageSwitch(),
     ];
@@ -177,6 +178,15 @@ export class Screens {
         this.from === 'menu' ? reset : null));
   }
 
+  /** What the music is, and the customs it belongs to. */
+  private heritage(): HTMLElement[] {
+    const part = (key: 'khoomii' | 'khuur' | 'herd'): HTMLElement =>
+      h('section', {}, h('h3', {}, t(`heritage.${key}.title`)), h('p', {}, t(`heritage.${key}.text`)));
+    return this.panel(t('menu.heritage'),
+      h('div', { className: 'customs' }, part('khoomii'), part('khuur'), part('herd')),
+      h('p', { className: 'thanks' }, t('heritage.note')));
+  }
+
   private credits(): HTMLElement[] {
     return this.panel(t('menu.credits'),
       h('p', { className: 'lead' }, t('credits.made')),
@@ -194,6 +204,7 @@ export class Screens {
         button(t('menu.how'), () => this.show('how'), 'how'),
         button(t('menu.settings'), () => this.show('settings'), 'settings'),
         button(t('result.menu'), () => this.actions.toMenu(), 'to-menu')),
+      h('p', { className: 'fact', 'data-testid': 'fact' }, t('heritage.fact')),
     ];
   }
 

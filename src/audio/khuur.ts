@@ -1,5 +1,5 @@
 /**
- * The score: khöömii, Mongolian throat singing, answered by a soft morin khuur, the horsehead fiddle. Both are
+ * The score: a soft morin khuur, the horsehead fiddle, over very quiet khöömii, Mongolian throat singing. Both are
  * computed, nothing is sampled. "Steppe" is calm: the singer holds a drone and whistles a melody out of its
  * overtones, the fiddle replies in the manner of the long song (urtyn duu). "Ride" follows tatlaga: the bow gallops
  * long-short-short across two strings under the voice. The melodies are original.
@@ -281,11 +281,8 @@ const tatlaga = (line: readonly number[], start: number, beat: number, force: nu
   return { top, open };
 };
 
-/** Gentle soft clipping and level, so both pieces sit equally loud. */
-const finish = (data: Float32Array, loudness: number): Float32Array => {
-  let sum = 0;
-  for (const v of data) sum += v * v;
-  const g = loudness / Math.sqrt(sum / data.length);
+/** Level and gentle soft clipping. The level is fixed, so turning the voice down never turns the fiddle up. */
+const finish = (data: Float32Array, g: number): Float32Array => {
   for (let i = 0; i < data.length; i++) data[i] = Math.tanh(data[i]! * g * 1.1) / 1.1;
   return data;
 };
@@ -299,7 +296,10 @@ const pedal = (at: number, end: number, degree: number, stroke: number, force = 
   return Array.from({ length: n }, (_, i) => ({ at: at + i * dur, dur, degree, force }));
 };
 
-export const steppe = (): Piece => {
+/** How loud the singer is. 1 puts the voice well in front of the fiddle; the owner chose a voice far behind it. */
+const VOICE = 0.25;
+
+export const steppe = (voice = VOICE): Piece => {
   const beat = 60 / 62;
   const breaths: Breath[] = [];
   const notes: Note[] = [];
@@ -325,16 +325,16 @@ export const steppe = (): Piece => {
   reply(2);
   const loop = t;
   const data = new Float32Array(Math.ceil((loop + 3) * MUSIC_RATE));
-  khoomii(data, breaths, 0.2, 10);
+  khoomii(data, breaths, 0.2 * voice, 10);
   bow(data, notes, 0.72, 11, 0.8);
   // Both open strings of the fiddle breathe under everything: D♭ with the voice.
   bow(data, [...pedal(0.3, walkAt - 0.3, 1, 5), ...pedal(walkAt + 32.5 * trot, loop - 0.4, 0, 5)], 0.3, 12, 1);
   bow(data, walk.top, 0.34, 13, 0.9);
   bow(data, walk.open, 0.16, 14, 1);
-  return { data: finish(data, 0.12), loop };
+  return { data: finish(data, 1.07), loop };
 };
 
-export const ride = (): Piece => {
+export const ride = (voice = VOICE): Piece => {
   const beat = 60 / 110;
   const line = [LINE.a, LINE.b, LINE.c, LINE.a, LINE.e, LINE.c, LINE.d, LINE.b, LINE.a, LINE.c, LINE.e, LINE.b].flat();
   const start = 0.1;
@@ -344,7 +344,7 @@ export const ride = (): Piece => {
   bow(data, top, 0.62, 21, 0.6);
   bow(data, open, 0.26, 22, 0.8);
   // The voice rides on top, quicker than in calm weather and with a growl under it.
-  khoomii(data, [8, 24, 48, 64, 80].map((b, i) => breath(SONG[i % 4]!, start + b * beat, beat, 0.32)), 0.24, 23);
+  khoomii(data, [8, 24, 48, 64, 80].map((b, i) => breath(SONG[i % 4]!, start + b * beat, beat, 0.32)), 0.24 * voice, 23);
   const rnd = random(24);
   for (let i = 0; i < line.length; i++) {
     const at = start + i * beat;
@@ -352,7 +352,7 @@ export const ride = (): Piece => {
     hoof(data, at + beat / 2, 0.06, 88, rnd);
     hoof(data, at + beat * 0.75, 0.08, 82, rnd);
   }
-  return { data: finish(data, 0.13), loop };
+  return { data: finish(data, 0.94), loop };
 };
 
 /** Two galloping bars and a whinny, for a herd that is home. */
@@ -363,5 +363,5 @@ export const triumph = (): Piece => {
   const data = new Float32Array(Math.ceil((at + 3.2) * MUSIC_RATE));
   bow(data, [...top, { at, dur: 1.5, degree: 11, force: 0.9, orn: 'neigh' }], 1, 31, 0.4);
   bow(data, [...open, { at, dur: 2.2, degree: 5, force: 0.6 }], 0.42, 32, 0.6);
-  return { data: finish(data, 0.14), loop: at + 2.4 };
+  return { data: finish(data, 0.77), loop: at + 2.4 };
 };

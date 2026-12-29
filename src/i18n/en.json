@@ -1,6 +1,6 @@
 {
   "title": { "name": "BASAR", "sub": "The Loyal Guardian", "tagline": "Your voice. Your dog. Your herd." },
-  "menu": { "play": "Play", "continue": "Continue", "levels": "Levels", "how": "How to Play", "settings": "Settings", "credits": "Credits", "back": "Back", "language": "Language" },
+  "menu": { "play": "Play", "continue": "Continue", "levels": "Levels", "how": "How to Play", "settings": "Settings", "heritage": "Khöömii & Morin Khuur", "credits": "Credits", "back": "Back", "language": "Language" },
   "level": {
     "label": "Level {n}",
     "locked": "Locked",
@@ -93,6 +93,13 @@
       "Praise him now and then. A happy dog runs faster."
     ],
     "keys": { "move": "Walk", "zoom": "Zoom", "call": "Call Basar", "whistle": "Whistle", "voice": "Speak a command", "type": "Type a command", "quick": "Quick commands", "pause": "Pause", "click": "Click" }
+  },
+  "heritage": {
+    "khoomii": { "title": "Khöömii, throat singing", "text": "One singer, two sounds at once: a steady drone and a whistling melody above it. Born in the Altai mountains, it imitates the sounds of nature. People sing it while herding, at feasts and state ceremonies, and to lull a child to sleep." },
+    "khuur": { "title": "Morin khuur, the horsehead fiddle", "text": "Its two strings and bow are horsehair, and its carved horse's head honours the horse. By custom it is kept in the khoimor, the place of honour in a Mongolian home." },
+    "herd": { "title": "Music for the animals", "text": "When a mother camel rejects her calf, a herder sings softly to her, often with a morin khuur, until she accepts it." },
+    "note": "The voice and fiddle in this game are computed by our code. Do listen to the real masters.",
+    "fact": "When a mother camel rejects her calf, Mongolian herders sing to her, often with a morin khuur, until she accepts it."
   },
   "credits": {
     "made": "A game by Nomad AI, made for the Ultimate AI Game Hackathon 2027.",

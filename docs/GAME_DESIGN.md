@@ -35,4 +35,13 @@ Sheep +100, lamb +250, wolf chased off +150 once per attack, each second left +5
 
 ## Feeling
 
-Morning light, then wind, then snow. The music is khöömii, throat singing, answered by a soft morin khuur, the horsehead fiddle: slow in calm weather, over a galloping tatlaga as the storm comes, a horse's whinny on the strings when the herd is home. No plucked zither and no flute. Snow never hides the middle of the screen. Basar never speaks: ears, head, tail and bark say it all.
+Morning light, then wind, then snow. The music is a soft morin khuur, the horsehead fiddle, over very quiet khöömii, throat singing: slow in calm weather, over a galloping tatlaga as the storm comes, a horse's whinny on the strings when the herd is home. No plucked zither and no flute. Snow never hides the middle of the screen. Basar never speaks: ears, head, tail and bark say it all.
+
+## Khöömii and morin khuur in the menu
+
+The main menu has a short page about the music and the customs it belongs to, and the pause screen shows one of its facts. Sources:
+
+- Khöömii: [UNESCO, Mongolian traditional art of Khöömei](https://ich.unesco.org/en/RL/mongolian-traditional-art-of-khoomei-00396).
+- Morin khuur: [UNESCO, Traditional music of the Morin Khuur](https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068).
+- Camel and calf: [UNESCO, Coaxing ritual for camels](https://ich.unesco.org/en/USL/coaxing-ritual-for-camels-01061). The singing is the core; the instrument is a horsehead fiddle or a flute, so the text says "often".
+- The khoimor: Mongolian press only ([Ulsturch interview](https://www.ulsturch.mn/a/71208), [reprinted 2010 article](https://unduush.blogspot.com/2010/09/blog-post_12.html)); UNESCO does not mention it.

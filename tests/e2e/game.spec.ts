@@ -15,6 +15,11 @@ test('1. main menu loads quickly, over a rendered scene, without console errors'
   await expect(page.locator('.logo')).toContainText('BASARThe Loyal Guardian');
   await page.click(id('lang-mn'));
   await expect(page).toHaveTitle('БАСАР — Үнэнч хамгаалагч');
+  await page.click(id('heritage'));
+  await expect(page.getByRole('heading', { name: 'Хөөмий ба морин хуур' })).toBeVisible();
+  await expect(page.locator('.customs')).toContainText('хойморт');
+  await page.keyboard.press('Escape');
+  await expect(page.locator(id('heritage'))).toBeVisible();
 });
 
 test('2. language switches live, keeps level, score and command field, and survives a reload', async ({ page }) => {
@@ -122,6 +127,7 @@ test('11. pause stops the clock, Esc and resume continue', async ({ page }) => {
   await page.waitForTimeout(500);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+  await expect(page.locator(id('fact'))).toContainText('morin khuur');
   const t = await page.evaluate(() => window.basar.world.timeLeft);
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => window.basar.world.timeLeft)).toBe(t);
