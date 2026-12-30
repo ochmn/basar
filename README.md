@@ -8,7 +8,7 @@ BASAR is a bilingual AI-powered herding game inspired by Mongolian nomadic life.
 
 ![BASAR](docs/images/cover.jpg)
 
-> Live demo: [basar-blue.vercel.app](https://basar-blue.vercel.app) · Video: _not recorded yet_
+> Live demo: [basar-blue.vercel.app](https://basar-blue.vercel.app) · Video: [youtu.be/tb4WMYVZANs](https://youtu.be/tb4WMYVZANs)
 
 ## The game
 

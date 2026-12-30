@@ -25,7 +25,7 @@ Last updated 2026-12-29. Deadline of the Ultimate AI Game Hackathon: 31 January 
 - [x] API keys on Vercel, Claude and Scribe checked on the live site
 - [x] GitHub connected to the Vercel account, new commits can be deployed
 - [x] Record the demo video (docs/DEMO_SCRIPT.md)
-- [ ] Watch it, then upload `demo/BASAR_demo.mp4` and its captions to YouTube
+- [x] Publish it on YouTube with English and Mongolian captions: <https://youtu.be/tb4WMYVZANs>
 - [ ] Have a native herder or speaker check the Mongolian lines and the parser's vocabulary
 - [ ] Test on real phones and in Safari and Firefox
 - [ ] Submit
