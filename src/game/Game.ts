@@ -3,6 +3,7 @@ import { landmarkPosition } from '../ai/HerdSelection';
 import type { Action, ActionType, Region } from '../ai/schema';
 import { Ambience } from '../audio/Ambience';
 import { AudioEngine } from '../audio/AudioEngine';
+import { bout, type Mood } from '../audio/barks';
 import { Music } from '../audio/Music';
 import { Narrator } from '../audio/Narrator';
 import { Sfx } from '../audio/Sfx';
@@ -131,6 +132,7 @@ export class Game {
     const unlock = (): void => {
       this.audio.unlock();
       this.music.start();
+      this.sfx.load();
     };
     window.addEventListener('pointerdown', unlock);
     window.addEventListener('keydown', unlock);
@@ -187,6 +189,7 @@ export class Game {
   private play(level: LevelId): void {
     this.audio.unlock();
     this.music.start();
+    this.sfx.load();
     if (level === 1 && !this.save.data.introSeen) this.opening();
     else this.startLevel(level);
   }
@@ -198,7 +201,7 @@ export class Game {
     this.screens.hide();
     this.setPhase('opening');
     this.narrator.say('intro', { subtitle: false, priority: 3 });
-    this.cinematics.opening(world, () => this.sfx.bark({ gain: 0.8 }, true), () => {
+    this.cinematics.opening(world, () => this.bark({ gain: 0.8, pan: 0 }, 'loud'), () => {
       this.save.data.introSeen = true;
       this.save.write();
       this.startLevel(1);
@@ -244,7 +247,7 @@ export class Game {
       this.setPhase('ending');
       this.narrator.clear();
       this.narrator.say('ending', { subtitle: false, priority: 3 });
-      this.cinematics.ending(world, () => this.sfx.bark({ gain: 0.7 }, false), () => this.showResult());
+      this.cinematics.ending(world, () => this.bark({ gain: 0.7, pan: 0 }, 'joy'), () => this.showResult());
       return;
     }
     this.showResult();
@@ -369,15 +372,24 @@ export class Game {
     return { gain: clamp(1 - d / reach, 0.05, 1), pan: clamp((p.x - look.x) / 20, -0.85, 0.85) };
   }
 
+  /** One bout, heard and seen. He finishes it before he starts another. */
+  private bark(from: { gain: number; pan: number }, mood: Mood): void {
+    if (this.stage.dog.barking) return;
+    const barks = bout(mood);
+    this.stage.dog.bark(barks);
+    this.sfx.bark(from, mood, barks);
+  }
+
   private listen(world: World): void {
     const { events } = world;
     const { stage, sfx, narrator } = this;
     const at = (p: Vec2): [number, number, number] => [p.x, walkHeight(p.x, p.z), p.z];
 
     events.on('dogBark', ({ pos, loud }) => {
-      stage.dog.bark();
-      if (loud) stage.effects.wave(pos.x, walkHeight(pos.x, pos.z) + 0.7, pos.z, 0xfff1d0, 4.5);
-      sfx.bark(this.spot(pos), loud);
+      const { dog } = world;
+      const wolf = world.activeWolf();
+      const threat = loud && wolf && Math.hypot(wolf.pos.x - pos.x, wolf.pos.z - pos.z) < 16;
+      this.bark(this.spot(pos, loud ? 70 : 34), threat ? 'wolf' : loud ? 'loud' : dog.attention > 0 || dog.state === 'CELEBRATE' ? 'joy' : 'work');
     });
     events.on('dogPraised', () => {
       stage.dogJoy = 2;

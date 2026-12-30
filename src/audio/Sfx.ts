@@ -1,4 +1,5 @@
 import type { AudioEngine } from './AudioEngine';
+import { SLOT, TAKES, TONE, type Bark, type Mood } from './barks';
 
 interface Voice {
   /** Loudness 0…1 and stereo position −1…1. */
@@ -8,9 +9,12 @@ interface Voice {
 
 const rnd = (a: number, b: number): number => a + Math.random() * (b - a);
 
-/** Every sound effect is synthesised here at the moment it is needed. There are no sample files. */
+/** Sound effects. Basar's bark is a licensed recording; everything else is synthesised here at the moment it is needed. */
 export class Sfx {
   private last = new Map<string, number>();
+  private asked = false;
+  private barks: AudioBuffer | null = null;
+  private take = 0;
 
   constructor(private audio: AudioEngine) {}
 
@@ -62,7 +66,7 @@ export class Sfx {
     src.stop(t + dur + 0.03);
   }
 
-  /** Source, three vowel resonances and a breath: shared by dog, sheep and wolf. */
+  /** Source, three vowel resonances and a breath: shared by sheep and wolf. */
   private throat(to: AudioNode, formants: readonly [number, number, number][]): GainNode {
     const ctx = this.audio.ctx!;
     const input = new GainNode(ctx);
@@ -72,17 +76,31 @@ export class Sfx {
     return input;
   }
 
-  bark(v: Voice, loud: boolean): void {
-    const out = this.ready('bark', 0.25) && this.out(v, loud ? 0.5 : 0.2);
-    if (!out) return;
-    const n = loud ? 2 : 1;
-    for (let i = 0; i < n; i++) {
-      const at = i * rnd(0.24, 0.3);
-      const base = rnd(205, 235) * (loud ? 1 : 1.15);
-      const mouth = this.throat(out, [[520, 3, 1.5], [1150, 4, 1.1], [2500, 5, 0.4]]);
-      this.tone(mouth, 'sawtooth', at, 0.17, 0.85, [[0, base * 1.1], [0.03, base * 1.9], [0.15, base * 0.8]], 0.012);
-      this.tone(out, 'sine', at, 0.13, 0.3, [[0, base], [0.03, base * 1.4], [0.12, base * 0.6]]);
-      this.hiss(mouth, at, 0.12, 0.5, 'bandpass', 1200, 0.7, 0.008);
+  /** Fetches the barks with the first click. Until they are here, a moment later, he is silent. */
+  load(): void {
+    const { ctx } = this.audio;
+    if (this.asked || !ctx) return;
+    this.asked = true;
+    void fetch('/sfx/bark.wav')
+      .then(async (r) => (this.barks = await ctx.decodeAudioData(await r.arrayBuffer())))
+      .catch(() => (this.asked = false));
+  }
+
+  /** Plays a bout. The same list of barks moves the jaw, so sound and picture agree. */
+  bark(v: Voice, mood: Mood, bout: readonly Bark[]): void {
+    const { ctx } = this.audio;
+    const { gain, rate, echo } = TONE[mood];
+    const out = this.barks && this.out(v, echo);
+    if (!ctx || !this.barks || !out) return;
+    // Air swallows the sharp part of a bark first: far away only the woof is left.
+    const air = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 1800 + 14_000 * (v.gain ?? 1) ** 1.5, Q: 0.4 });
+    air.connect(out);
+    for (const { at, power } of bout) {
+      // Never the same take twice in a row.
+      this.take = (this.take + 1 + Math.floor(Math.random() * (TAKES - 1))) % TAKES;
+      const src = new AudioBufferSourceNode(ctx, { buffer: this.barks, playbackRate: rate * rnd(0.96, 1.04) });
+      src.connect(new GainNode(ctx, { gain: gain * power * rnd(0.92, 1) })).connect(air);
+      src.start(ctx.currentTime + at, this.take * SLOT, SLOT);
     }
   }
 

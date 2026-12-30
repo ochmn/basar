@@ -104,7 +104,7 @@ export class Cinematics {
       { at: 6.2, run: () => this.cut(shot(dog.pos.x + 3.4, 1.6, dog.pos.z + 6, (dog.pos.x + shepherd.pos.x) / 2, 1.3, dog.pos.z), -0.25, 0, -0.1) },
       { at: 8.6, run: () => { this.cut(shot(2, 5, 17, 4, 7.5, -12), 0, 0.3, -0.6); stage.moodOverride = { storm: 0.62, daylight: 0.9 }; this.say('cinema.intro3'); } },
       { at: 11, run: () => { this.cut(shot(dog.pos.x + 2.7, 1.3, dog.pos.z + 4.3, dog.pos.x + 0.15, 1.3, dog.pos.z), 0, 0.05, 0); dog.attention = 1.5; this.say('cinema.intro4'); } },
-      { at: 11.9, run: () => { world.dog.command([{ type: 'FOLLOW' }], false, world); stage.dog.bark(); bark(); } },
+      { at: 11.9, run: () => { world.dog.command([{ type: 'FOLLOW' }], false, world); bark(); } },
       { at: 13.2, run: () => { this.cut(shot(4, 13, 30, -3, 6, -8), 0, -0.4, -0.8); stage.moodOverride = { storm: 0.35, daylight: 0.85 }; this.say(null); replay(this.title, 'show'); } },
       { at: 16, run: () => this.skip() },
     ], done);
@@ -128,7 +128,7 @@ export class Cinematics {
         this.cut(shot(-6.6, 1.9, 10.2, -8.6, 1.3, 3.5), -0.16, 0, -0.12);
       } },
       { at: 5.4, run: () => { stage.shepherd.play('pet', 9); stage.dogJoy = 3; this.say('cinema.end2'); } },
-      { at: 8.8, run: () => { stage.dogJoy = 3; bark(); stage.dog.bark(); this.say('cinema.end3'); } },
+      { at: 8.8, run: () => { stage.dogJoy = 3; bark(); this.say('cinema.end3'); } },
       { at: 12.6, run: () => { this.cut(shot(-1, 6, 22, -11, 4, -4), 0.3, 0.7, 0.9); this.say(null); replay(this.title, 'show'); } },
       { at: 16.5, run: () => this.skip() },
     ], done);

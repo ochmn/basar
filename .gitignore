@@ -10,3 +10,5 @@ test-results/
 playwright-report/
 coverage/
 demo/
+# Original sounds: their licence forbids passing them on as they are
+/*.mp3

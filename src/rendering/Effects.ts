@@ -105,6 +105,16 @@ varying float vA; void main(){ float d = length(gl_PointCoord - .5) * 2.; float 
       snowy > 0.4 ? 0xeaf1f5 : 0xcdb188);
   }
 
+  /** Warm air out of his mouth with a bark. Clear in the cold, a hint otherwise. */
+  breath(x: number, y: number, z: number, heading: number, power: number, snowy: number): void {
+    const r = Math.random;
+    for (let i = 0; i < 5; i++) {
+      const v = (1 + r() * 1.6) * power;
+      const a = heading + (r() - 0.5) * 0.5;
+      this.emit(x, y, z, { life: 0.5 + r() * 0.4, vx: Math.sin(a) * v, vy: 0.25 + r() * 0.3, vz: Math.cos(a) * v, gravity: -0.1, drag: 2.6, size: 0.1 + r() * 0.08, grow: 0.5, alpha: 0.14 + 0.3 * snowy, wind: 0.5 }, 0xf2f5f7);
+    }
+  }
+
   /** Golden burst when a sheep gets home. */
   reward(x: number, y: number, z: number): void {
     for (let i = 0; i < 20; i++) {
@@ -114,7 +124,7 @@ varying float vA; void main(){ float d = length(gl_PointCoord - .5) * 2.; float 
     }
   }
 
-  /** Expanding ring of soft puffs: whistle and bark. */
+  /** Expanding ring of soft puffs around the whistling shepherd. */
   wave(x: number, y: number, z: number, color: number, power: number): void {
     const n = 22;
     for (let i = 0; i < n; i++) {

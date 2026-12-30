@@ -272,6 +272,11 @@ void main(){ vec3 d = normalize(vDir); vec3 c = mix(uHorizon, uZenith, pow(clamp
     for (const s of dog.busy ? dog.targets : dog.selected) this.marked.add(s);
     this.flock.update(dt, alpha, world.sheep, this.marked);
 
+    if (this.dog.barked) {
+      const m = this.dog.muzzle();
+      this.effects.breath(m.x, m.y, m.z, dh, this.dog.barked, env.uSnow.value);
+    }
+
     // Dust under fast paws and hooves
     this.dustIn -= dt;
     if (this.dustIn <= 0) {

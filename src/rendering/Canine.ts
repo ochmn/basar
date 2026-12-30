@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Bark } from '../audio/barks';
 import { clamp, damp, wrapAngle } from '../utils/math';
 import { furShells } from './fur';
 import { worldMaterial } from './materials';
@@ -44,7 +45,10 @@ export class Canine {
   private sit = 0;
   private low = 0;
   private joy = 0;
-  private barkT = 0;
+  /** Barks to come and just gone. `at` counts down and goes below zero. */
+  private barks: (Bark & { tilt: number; done: boolean })[] = [];
+  /** Strength of the bark that began in the last frame, otherwise 0. */
+  barked = 0;
   private yaw = 0;
   private pitch = 0;
   private time = Math.random() * 10;
@@ -191,8 +195,17 @@ export class Canine {
     this.root.traverse((o) => (o.userData.setDetail as ((s: number) => void) | undefined)?.(share));
   }
 
-  bark(): void {
-    this.barkT = 0.34;
+  /** Where his mouth is in the world. */
+  muzzle(): THREE.Vector3 {
+    return this.neck.localToWorld(new THREE.Vector3(0, -0.05, 0.62));
+  }
+
+  get barking(): boolean {
+    return this.barks.length > 0;
+  }
+
+  bark(bout: readonly Bark[]): void {
+    this.barks = bout.map((b) => ({ ...b, tilt: (Math.random() - 0.5) * 0.22, done: false }));
   }
 
   update(dt: number, pose: CaninePose, heading: number): void {
@@ -202,8 +215,26 @@ export class Canine {
     this.sit = damp(this.sit, pose.sit && v < 0.4 ? 1 : 0, 6, dt);
     this.low = damp(this.low, pose.low, 5, dt);
     this.joy = damp(this.joy, pose.joy, 6, dt);
-    this.barkT = Math.max(0, this.barkT - dt);
-    const bark = Math.sin((this.barkT / 0.34) * Math.PI);
+    // Each bark: draw back for a breath, snap the jaw open and throw the chest forward, then settle.
+    let draw = 0;
+    let open = 0;
+    let heave = 0;
+    let tilt = 0;
+    this.barked = 0;
+    for (const b of this.barks) {
+      b.at -= dt;
+      const s = -b.at;
+      if (s < 0) draw = Math.max(draw, clamp(1 + s / 0.11, 0, 1) * b.power);
+      else {
+        if (!b.done) this.barked = b.power;
+        b.done = true;
+        const o = clamp(s / 0.03, 0, 1) * Math.exp(-Math.max(0, s - 0.09) / 0.045) * b.power;
+        const h = clamp(s / 0.045, 0, 1) * Math.exp(-Math.max(0, s - 0.06) / 0.085) * b.power;
+        open = Math.max(open, o);
+        if (h > heave) [heave, tilt] = [h, b.tilt * h];
+      }
+    }
+    if (this.barks.length) this.barks = this.barks.filter((b) => b.at > -0.45);
     const move = clamp(v / 1.2, 0, 1);
     const run = clamp((v - 3) / 2.8, 0, 1);
     this.phase += dt * (3.4 + v * (1.95 - run * 0.55)) * move;
@@ -228,11 +259,13 @@ export class Canine {
       }
       l.hip.rotation.z = -l.side * s * (l.front ? 0.02 : 0.24);
     }
+    const still = 1 - move;
     const breathe = Math.sin(t * (2 + run * 6)) * 0.012;
     const bob = Math.abs(Math.sin(ph)) * 0.05 * move * (1 - run) + (Math.sin(ph + 0.6) * 0.09 + 0.06) * run;
     const stand = 0.93;
-    this.torso.position.set(0, stand + bob + breathe - this.sit * 0.47 - this.low * 0.13, -0.5 - this.sit * 0.12);
-    this.torso.rotation.x = -this.sit * 0.62 + Math.sin(ph + 1.2) * 0.13 * run + this.low * 0.03 - bark * 0.07;
+    this.torso.position.set(0, stand + bob + breathe - this.sit * 0.47 - this.low * 0.13 + heave * 0.03 - draw * 0.02, -0.5 - this.sit * 0.12 + (heave * 0.09 - draw * 0.06) * (0.4 + 0.6 * still));
+    this.neck.position.z = 1.24 + heave * 0.07 - draw * 0.04;
+    this.torso.rotation.x = -this.sit * 0.62 + Math.sin(ph + 1.2) * 0.13 * run + this.low * 0.03 - heave * 0.1 + draw * 0.04;
     this.torso.rotation.z = Math.sin(ph) * 0.03 * move + Math.sin(t * 13) * 0.045 * this.joy;
 
     // Head follows interest within what a neck allows
@@ -247,30 +280,30 @@ export class Canine {
     this.yaw = damp(this.yaw, yaw, 7, dt);
     this.pitch = damp(this.pitch, pitch, 6, dt);
     this.neck.rotation.set(
-      this.pitch + this.sit * 0.56 + this.low * 0.55 - run * 0.08 - bark * 0.42 - this.joy * 0.12 - Math.sin(ph * 2) * 0.05 * move,
+      this.pitch + this.sit * 0.56 + this.low * 0.55 - run * 0.08 - heave * 0.4 + draw * 0.2 - this.joy * 0.12 - Math.sin(ph * 2) * 0.05 * move,
       this.yaw,
-      Math.sin(t * 0.7) * 0.05 + this.joy * Math.sin(t * 5) * 0.12,
+      Math.sin(t * 0.7) * 0.05 + this.joy * Math.sin(t * 5) * 0.12 + tilt,
     );
     const pant = run * 0.5 + this.joy * 0.55;
-    this.jaw.rotation.x = Math.max(bark * 0.62, pant * (0.3 + 0.13 * Math.sin(t * 13)));
+    this.jaw.rotation.x = Math.max(open * 0.95, pant * (0.3 + 0.13 * Math.sin(t * 13)) * (1 - draw));
 
     const b = this.look.bankhar;
     const flick = Math.max(0, Math.sin(t * 1.9) - 0.94) * 9;
     this.ears.forEach((e, i) => {
       const s = i ? 1 : -1;
-      if (b) e.rotation.set(-run * 0.5 + Math.sin(ph * 2) * 0.16 * move, 0, s * (0.12 + pose.alert * 0.55 + run * 0.4 + flick * 0.3 * i + bark * 0.4));
+      if (b) e.rotation.set(-run * 0.5 + Math.sin(ph * 2) * 0.16 * move, 0, s * (0.12 + pose.alert * 0.55 + run * 0.4 + flick * 0.3 * i + heave * 0.5 - draw * 0.1));
       else e.rotation.set(-0.2 - run * 0.65, 0, -s * (0.12 + this.low * 0.3));
     });
 
     const wag = Math.sin(t * (b ? 12 : 3)) * (b ? 0.12 + this.joy * 0.62 : 0.08) + Math.sin(ph) * 0.12 * move;
     const curl = b ? 0.92 - run * 0.42 - this.sit * 0.35 : -0.72 + run * 0.6;
     this.tail.forEach((j, i) => {
-      j.rotation.x = curl * (i ? (b ? 0.95 : 0.12) : 1);
+      j.rotation.x = curl * (i ? (b ? 0.95 : 0.12) : 1) + heave * 0.14;
       j.rotation.y = wag * (i ? 0.55 : 1);
     });
 
     this.blinkIn -= dt;
     if (this.blinkIn < -0.11) this.blinkIn = 1.6 + Math.random() * 3.5;
-    for (const e of this.eyes) e.scale.y = this.blinkIn < 0 ? 0.12 : 1;
+    for (const e of this.eyes) e.scale.y = this.blinkIn < 0 ? 0.12 : 1 - open * 0.35;
   }
 }

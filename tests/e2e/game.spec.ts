@@ -254,5 +254,8 @@ test('runs under the production security headers', async ({ page }) => {
   await page.click(id('play'));
   await type(page, 'Gather the sheep');
   await expect(page.locator(id('dog-state'))).toContainText('Gathering');
+  // His bark is allowed to load, and he uses it.
+  await page.waitForFunction(() => (window as unknown as { basar: { sfx: { barks: unknown } } }).basar.sfx.barks);
+  await page.waitForFunction(() => (window as unknown as { basar: { stage: { dog: { barking: boolean } } } }).basar.stage.dog.barking);
   expect(errors).toEqual([]);
 });
