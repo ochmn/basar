@@ -24,7 +24,8 @@ Last updated 2026-12-29. Deadline of the Ultimate AI Game Hackathon: 31 January 
 - [x] Deployed: https://basar-blue.vercel.app
 - [x] API keys on Vercel, Claude and Scribe checked on the live site
 - [x] GitHub connected to the Vercel account, new commits can be deployed
-- [ ] Record the demo video (script in docs/DEMO_SCRIPT.md) and upload it to YouTube
+- [x] Record the demo video (docs/DEMO_SCRIPT.md)
+- [ ] Watch it, then upload `demo/BASAR_demo.mp4` and its captions to YouTube
 - [ ] Have a native herder or speaker check the Mongolian lines and the parser's vocabulary
 - [ ] Test on real phones and in Safari and Firefox
 - [ ] Submit

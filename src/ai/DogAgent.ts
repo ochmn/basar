@@ -62,7 +62,10 @@ export class DogAgent extends Mover {
   }
 
   /** Replaces the plan, or adds to it. STOP always wins immediately. */
-  command(actions: readonly Action[], append: boolean, world: World): void {
+  command(orders: readonly Action[], append: boolean, world: World): void {
+    // "Basar, gather the sheep" may arrive as a call and an order. Listening has no end, so the order would never start.
+    const work = orders.filter((a) => a.type !== 'CALL');
+    const actions = work.length ? work : orders.slice(0, 1);
     if (!actions.length) return;
     this.attention = 1.2;
     const stop = actions.find((a) => a.type === 'STOP');

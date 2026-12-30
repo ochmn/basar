@@ -27,6 +27,13 @@ describe('dog states', () => {
     w.issue([action]);
     expect(w.dog.state).toBe(state);
   });
+  it('does not get stuck listening when an order starts with his name', () => {
+    const w = new World(LEVELS[1], 1);
+    w.issue([{ type: 'CALL' }, { type: 'GATHER' }, { type: 'DRIVE_TO_PEN' }]);
+    expect(w.dog.state).toBe('GATHER');
+    run(w, 40);
+    expect(w.savedCount).toBeGreaterThan(0);
+  });
 
   it('STOP clears the whole plan at once', () => {
     const w = new World(LEVELS[1], 1);

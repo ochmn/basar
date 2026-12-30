@@ -10,7 +10,7 @@
 | English and Mongolian text | Claude Code, following the brief's lines | same | Review by a native speaker: pending |
 | Cover image and screenshots | Rendered by the game itself (`scripts/capture.mjs`) | 29 Dec 2026 | pending |
 
-No generated images, videos, voices or samples are in the repository.
+The only generated media in the repository are the 52 narrator clips in `public/voice` (ElevenLabs). There are no generated images, videos or music samples. The demo video shows the real game; its presenter and player voices are ElevenLabs library voices.
 
 ## In the running game
 
