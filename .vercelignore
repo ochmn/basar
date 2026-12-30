@@ -1,0 +1,10 @@
+# The Vercel CLI does not follow .gitignore here, so everything private or large is listed again.
+.env
+.env.*
+/demo
+/dist
+/test-results
+/playwright-report
+/coverage
+/.vitest
+*.log
