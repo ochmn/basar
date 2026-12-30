@@ -28,4 +28,4 @@ Voice is the way you play. You speak to Basar in English or Mongolian, Scribe v3
 - *Gameplay*: five levels, one clear skill each, one dog with too much to do.
 - *Use of AI*: language is the controller, in two languages and three spellings, grounded in what is really on the field.
 - *Technical execution*: runs in a browser tab, works offline, fails gracefully.
-- *Architecture and code*: headless deterministic simulation, one validated contract for models, 600 simulated games.
+- *Architecture and code*: headless deterministic simulation, one validated contract for models, 800 simulated games.
